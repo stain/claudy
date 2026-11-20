@@ -101,8 +101,11 @@ RUN chmod +x /usr/local/bin/entrypoint.sh /usr/local/bin/vscode-serve /usr/local
  && printf '%s\n' \
       'case "$-" in *i*) [ -t 2 ] && claudy-git-identity-notice ;; esac' >> /etc/bash.bashrc
 
+# UTF-8 locale: C.UTF-8 is built into Debian's glibc, no locales package needed
 # Credentials and settings live in a named volume, not in the workspace
-ENV SHELL=/bin/bash \
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    SHELL=/bin/bash \
     CLAUDE_CONFIG_DIR=/claude-config
 
 # claudy mounts the project at /projects/<folder>-<hash> only if this label says the
